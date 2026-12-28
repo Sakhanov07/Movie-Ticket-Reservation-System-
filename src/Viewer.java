@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Viewer {
     private String name;
     private int age;
@@ -33,7 +35,23 @@ public class Viewer {
         this.seatNumber = seatNumber;
     }
 
-    public void printViewerInfo() {
-        IO.println("Зритель: " + name + ", Возраст: " + age + ", Место: " + seatNumber);
+    @Override
+    public String toString() {
+        return "Зритель: " + name + ", Возраст: " + age + ", Место: " + seatNumber;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Viewer viewer = (Viewer) o;
+        return age == viewer.age &&
+               Objects.equals(name, viewer.name) &&
+               Objects.equals(seatNumber, viewer.seatNumber);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, age, seatNumber);
     }
 }
